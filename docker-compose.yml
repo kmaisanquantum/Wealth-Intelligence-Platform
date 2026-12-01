@@ -1,0 +1,34 @@
+# Coolify-compatible: no host ports for data services, no extra reverse proxy.
+# Coolify attaches the FQDN to `backend` and injects env vars/secrets.
+services:
+  backend:
+    build: ./backend
+    environment:
+      - DATABASE_URL
+      - REDIS_URL
+      - OIDC_ISSUER
+      - OIDC_AUDIENCE
+      - OIDC_JWKS_URL
+      - METRICS_TOKEN
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      - POSTGRES_DB=kayem
+      - POSTGRES_USER=kayem_owner
+      - POSTGRES_PASSWORD
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U kayem_owner -d kayem"], interval: 10s, retries: 5}
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: [redisdata:/data]
+    healthcheck: {test: ["CMD","redis-cli","ping"], interval: 10s, retries: 5}
+    restart: unless-stopped
+volumes:
+  pgdata:
+  redisdata:

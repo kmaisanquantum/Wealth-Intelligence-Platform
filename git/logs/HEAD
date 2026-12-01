@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 bda79b6d785b794a5530785c395589b0cba78b5a Kayem <dev@kayem.local> 1795930262 +0000	commit (initial): Checkpoint 1: backend core, financial engine, RLS migration, tests
+bda79b6d785b794a5530785c395589b0cba78b5a 46256cc3b52783d6279cfd80943535f390ed1482 Kayem <dev@kayem.local> 1796088334 +0000	commit: Add PNG landing page
